@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Segoe UI Semibold", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Roboto Mono", "JetBrains Mono", Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: #ffffff;
+
+  --color-live: var(--live);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+}
+
+:root,
+.dark {
+  --bg: #0a0e16;
+  --surface: #121826;
+  --surface-hover: #1a2233;
+  --border: #232c3f;
+  --text: #f3f5f9;
+  --text-muted: #8d97ab;
+
+  --accent: #3d6bff;
+  --accent-hover: #5c82ff;
+
+  --live: #2dd4e8;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}
+
+.light {
+  --bg: #ffffff;
+  --surface: #f4f6f9;
+  --surface-hover: #eaeef3;
+  --border: #e3e8ef;
+  --text: #131722;
+  --text-muted: #667085;
+
+  --accent: #2f5bf0;
+  --accent-hover: #2549c9;
+
+  --live: #0891a8;
+  --success: #129463;
+  --warning: #b45309;
+  --danger: #dc3737;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: dark;
+}
+html.light {
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* tabular numerals for token boards, timers, stat counters */
+.font-token {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.animate-pulse-live {
+  animation: pulse-live 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* slim scrollbar for sidebar/content */
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
